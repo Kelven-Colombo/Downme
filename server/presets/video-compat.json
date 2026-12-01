@@ -1,0 +1,33 @@
+{
+  "id": "video-compat",
+  "kind": "video",
+  "name": "Compatibilidade",
+  "description": "MP4 até 720p. Abre em TV, som de carro com tela e qualquer celular.",
+  "factory": true,
+  "isDefault": true,
+  "order": 1,
+  "video": {
+    "container": "mp4",
+    "codec": "h264",
+    "compatProfile": true,
+    "profile": "high",
+    "level": "4.0",
+    "pixFmt": "yuv420p",
+    "maxHeight": 720,
+    "maxFps": 30,
+    "crf": 21,
+    "x264Preset": "veryfast",
+    "reencode": true
+  },
+  "audio": {
+    "codec": "aac",
+    "bitrateKbps": 128,
+    "sampleRate": 44100,
+    "channels": 2
+  },
+  "filename": {
+    "template": "{artist} - {title}",
+    "keepAccents": false,
+    "maxLength": 80
+  }
+}

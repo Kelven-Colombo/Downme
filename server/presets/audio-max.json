@@ -1,0 +1,28 @@
+{
+  "id": "audio-max",
+  "kind": "audio",
+  "name": "Qualidade máxima",
+  "description": "MP3 320 kbps com capa original. Aviso: o áudio do YouTube já vem comprimido, então 320 kbps não soa melhor que o original, só gera um arquivo maior.",
+  "factory": true,
+  "isDefault": false,
+  "order": 3,
+  "audio": {
+    "format": "mp3",
+    "normalize": false,
+    "bitrateKbps": 320,
+    "mode": "cbr",
+    "sampleRate": null,
+    "channels": 2,
+    "id3Version": 4,
+    "id3v1": false
+  },
+  "cover": {
+    "embed": true,
+    "size": null
+  },
+  "filename": {
+    "template": "{artist} - {title}",
+    "keepAccents": true,
+    "maxLength": 80
+  }
+}

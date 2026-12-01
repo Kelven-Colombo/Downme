@@ -1,0 +1,28 @@
+{
+  "id": "audio-balanced",
+  "kind": "audio",
+  "name": "Equilibrado",
+  "description": "MP3 256 kbps com capa. Bom para celular e computador.",
+  "factory": true,
+  "isDefault": false,
+  "order": 2,
+  "audio": {
+    "format": "mp3",
+    "normalize": false,
+    "bitrateKbps": 256,
+    "mode": "cbr",
+    "sampleRate": 44100,
+    "channels": 2,
+    "id3Version": 3,
+    "id3v1": false
+  },
+  "cover": {
+    "embed": true,
+    "size": 300
+  },
+  "filename": {
+    "template": "{artist} - {title}",
+    "keepAccents": false,
+    "maxLength": 80
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "video-max",
+  "kind": "video",
+  "name": "Qualidade máxima",
+  "description": "A maior resolução disponível, sem reconverter. Sai em MKV quando o formato não cabe em MP4.",
+  "factory": true,
+  "isDefault": false,
+  "order": 3,
+  "video": {
+    "container": "auto",
+    "codec": "copy",
+    "maxHeight": null,
+    "maxFps": null,
+    "reencode": false
+  },
+  "audio": {
+    "codec": "copy"
+  },
+  "filename": {
+    "template": "{artist} - {title}",
+    "keepAccents": true,
+    "maxLength": 80
+  }
+}

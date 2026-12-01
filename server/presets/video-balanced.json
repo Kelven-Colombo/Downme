@@ -1,0 +1,33 @@
+{
+  "id": "video-balanced",
+  "kind": "video",
+  "name": "Equilibrado",
+  "description": "MP4 até 1080p e 60 fps.",
+  "factory": true,
+  "isDefault": false,
+  "order": 2,
+  "video": {
+    "container": "mp4",
+    "codec": "h264",
+    "compatProfile": false,
+    "profile": null,
+    "level": null,
+    "pixFmt": "yuv420p",
+    "maxHeight": 1080,
+    "maxFps": 60,
+    "crf": 20,
+    "x264Preset": "veryfast",
+    "reencode": true
+  },
+  "audio": {
+    "codec": "aac",
+    "bitrateKbps": 192,
+    "sampleRate": null,
+    "channels": 2
+  },
+  "filename": {
+    "template": "{artist} - {title}",
+    "keepAccents": false,
+    "maxLength": 80
+  }
+}

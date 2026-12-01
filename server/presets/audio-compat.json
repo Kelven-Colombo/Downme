@@ -1,0 +1,28 @@
+{
+  "id": "audio-compat",
+  "kind": "audio",
+  "name": "Compatibilidade",
+  "description": "MP3 192 kbps. Toca em qualquer som de carro e caixa de som com USB.",
+  "factory": true,
+  "isDefault": true,
+  "order": 1,
+  "audio": {
+    "format": "mp3",
+    "normalize": false,
+    "bitrateKbps": 192,
+    "mode": "cbr",
+    "sampleRate": 44100,
+    "channels": 2,
+    "id3Version": 3,
+    "id3v1": true
+  },
+  "cover": {
+    "embed": false,
+    "size": 300
+  },
+  "filename": {
+    "template": "{artist} - {title}",
+    "keepAccents": false,
+    "maxLength": 80
+  }
+}
