@@ -1,6 +1,6 @@
 {
   "name": "downme",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "Baixe áudio, vídeo e playlists do YouTube com presets prontos para som de carro.",
   "type": "module",
@@ -13,7 +13,8 @@
     "server": "node server/dev.js",
     "test": "node --test tests/",
     "fetch-bins": "node scripts/fetch-bins.mjs",
-    "dist": "npm run build:web && electron-builder --win"
+    "dist": "npm run build:web && electron-builder --win",
+    "icon": "electron scripts/build-icon.cjs"
   },
   "build": {
     "appId": "app.downme.desktop",
@@ -37,7 +38,8 @@
       }
     ],
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": true,
