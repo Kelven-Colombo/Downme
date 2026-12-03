@@ -24,8 +24,10 @@ async function download(url, dest) {
 
 function unzip(zip, dest) {
   fs.mkdirSync(dest, { recursive: true });
-  // Windows 10+ ships bsdtar, which reads zip files.
-  const r = spawnSync('tar', ['-xf', zip, '-C', dest], { stdio: 'inherit' });
+  // Windows 10+ ships bsdtar, which reads zip files. Call it by full path: in Git Bash, plain
+  // "tar" is GNU tar, which can't read zip.
+  const tar = process.platform === 'win32' ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
+  const r = spawnSync(tar, ['-xf', zip, '-C', dest], { stdio: 'inherit' });
   if (r.status !== 0) throw new Error(`Falha ao extrair ${zip}`);
 }
 

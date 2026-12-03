@@ -1,6 +1,6 @@
 {
   "name": "downme",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Baixe áudio, vídeo e playlists do YouTube com presets prontos para som de carro.",
   "type": "module",
@@ -41,7 +41,8 @@
     },
     "nsis": {
       "oneClick": true,
-      "perMachine": false
+      "perMachine": false,
+      "artifactName": "Downme-Setup.${ext}"
     }
   },
   "dependencies": {
