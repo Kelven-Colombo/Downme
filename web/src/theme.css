@@ -1,0 +1,62 @@
+/* Theme tokens (visual padrão). The only place with raw colors.
+   Dark theme = class "dark" on <html>, set by theme.js. */
+:root {
+  color-scheme: light;
+  --marca-50: #eff4ff; --marca-100: #dbe6fd; --marca-200: #b9cdfa; --marca-300: #8fb0f5;
+  --marca-400: #5b86e5; --marca-500: #3668d6; --marca-600: #2753b8; --marca-700: #1f4296;
+  --marca-800: #1a3373; --marca-900: #121e40; --marca-950: #0d1836; --brilho: #4cc9f0;
+
+  --fundo: #f4f6fb; --cartao: #fff; --cartao-interno: #fff;
+  --borda: #dbe1ec; --borda-cartao: #dbe1ec;
+  --texto: #101828; --texto-2: #47536b; --texto-3: #606d86; --desligado: #939eb4;
+  --sob-mouse: var(--marca-100); --foco: var(--marca-400);
+  --link: var(--marca-600);
+  --marca-suave: var(--marca-50); --marca-suave-texto: var(--marca-800);
+
+  /* Status: full color (stripes, icons) + pill background/text */
+  --erro: #fb2c36; --atencao: #ffb900; --ok: #00bc7d;
+  --erro-fundo: #ffe2e2; --erro-texto: #9f0712;
+  --atencao-fundo: #fef3c6; --atencao-texto: #7b3306;
+  --ok-fundo: #d0fae5; --ok-texto: #006045;
+  --neutro-fundo: #e9edf5; --neutro-texto: #47536b;
+
+  /* Categories (audio = azul, video = magenta) */
+  --cat-azul-fundo: #dbeafe; --cat-azul-texto: #1c398e;
+  --cat-magenta-fundo: #fae8ff; --cat-magenta-texto: #721378;
+
+  --luz: rgb(255 255 255 / 0.9); --sombra: rgb(15 30 70 / 0.12); --glow: rgb(39 83 184 / 0.55);
+  --vidro: rgb(255 255 255 / 0.82); --vidro-topo: rgb(18 30 64 / 0.88);
+  --veu: rgb(13 24 54 / 0.45);
+  --luz-1: rgb(91 134 229 / 0.16); --luz-2: rgb(76 201 240 / 0.1);
+  --ligado-fundo: var(--marca-50); --ligado-borda: var(--marca-600); --ligado-texto: var(--marca-800);
+  --ligado-halo: 0 0 0 3px rgb(54 104 214 / 0.12);
+  --saida: cubic-bezier(0.2, 0.8, 0.3, 1);
+
+  --canto-p: 10px; --canto: 14px; --canto-cartao: 20px; --canto-janela: 28px;
+  --relevo: inset 0 1px 0 var(--luz), 0 0 0 1px var(--borda-cartao), 0 4px 12px -4px var(--sombra);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --fundo: #0a101d; --cartao: #1a2440; --cartao-interno: #273354;
+  --borda: #3c4a73; --borda-cartao: rgb(255 255 255 / 0.1);
+  --texto: #e9edf5; --texto-2: #c2cad9; --texto-3: #a6b3cb; --desligado: #8796b3;
+  --sob-mouse: var(--marca-800); --foco: var(--brilho);
+  --link: var(--marca-300);
+  --marca-suave: rgb(54 104 214 / 0.22); --marca-suave-texto: #d9f4fd;
+
+  --erro-fundo: rgb(251 44 54 / 0.18); --erro-texto: #ffc9c9;
+  --atencao-fundo: rgb(255 185 0 / 0.18); --atencao-texto: #fee685;
+  --ok-fundo: rgb(0 188 125 / 0.18); --ok-texto: #a4f4cf;
+  --neutro-fundo: #3c4a73; --neutro-texto: #e9edf5;
+
+  --cat-azul-fundo: #155dfc; --cat-azul-texto: #fff;
+  --cat-magenta-fundo: #a800b7; --cat-magenta-texto: #fff;
+
+  --luz: rgb(255 255 255 / 0.06); --sombra: rgb(0 0 0 / 0.5); --glow: rgb(54 104 214 / 0.75);
+  --vidro: rgb(22 31 56 / 0.86); --vidro-topo: rgb(10 16 30 / 0.78);
+  --veu: rgb(0 0 0 / 0.55);
+  --luz-1: rgb(54 104 214 / 0.26); --luz-2: rgb(76 201 240 / 0.09);
+  --ligado-fundo: #10263f; --ligado-borda: var(--brilho); --ligado-texto: #d9f4fd;
+  --ligado-halo: 0 0 14px -2px rgb(76 201 240 / 0.4);
+}

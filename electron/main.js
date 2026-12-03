@@ -1,5 +1,5 @@
 // Electron main process: starts the local server and opens a window pointing at it.
-import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, nativeTheme, shell } from 'electron';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from '../server/index.js';
@@ -55,7 +55,7 @@ async function start() {
     minHeight: 500,
     title: 'Downme',
     autoHideMenuBar: true,
-    backgroundColor: '#eef2f8',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#0a101d' : '#f4f6fb',
     webPreferences: {
       preload: path.join(here, 'preload.cjs'),
       contextIsolation: true,
