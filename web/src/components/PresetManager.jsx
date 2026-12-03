@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { presetSummary } from '../presetText.js';
 import PresetEditor from './PresetEditor.jsx';
+import Icon from './Icon.jsx';
 
 function PresetRow({ preset, onChanged, onEdit, onDuplicate }) {
   const [busy, setBusy] = useState(false);
@@ -93,7 +94,7 @@ export default function PresetManager({ presets, onChanged }) {
     <>
       <div className="section-head">
         <h2>{title}</h2>
-        <button className="secondary" disabled={!options} onClick={() => startNew(kind)}>+ Novo preset</button>
+        <button className="secondary with-icon" disabled={!options} onClick={() => startNew(kind)}><Icon name="plus" size={16} /> Novo preset</button>
       </div>
       <ul className="preset-list">
         {presets

@@ -81,8 +81,11 @@ export default function App() {
       <div className="app">
         {missing?.length > 0 && (
           <div className="banner warn">
-            Faltam componentes: {missing.join(', ')}. Reinstale o Downme
-            <span className="muted"> (em desenvolvimento: rode <code>npm run fetch-bins</code>)</span>.
+            <Icon name="alert" className="banner-icon" />
+            <div>
+              Faltam componentes: {missing.join(', ')}. Reinstale o Downme
+              <span className="muted"> (em desenvolvimento: rode <code>npm run fetch-bins</code>)</span>.
+            </div>
           </div>
         )}
 

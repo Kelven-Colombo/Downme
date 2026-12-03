@@ -5,12 +5,12 @@ import { GroupCard, ItemRow, SingleCard } from './DownloadCards.jsx';
 import { groupItems, countStatuses } from '../grouping.js';
 
 const STATUS_ICON = {
-  queued: '⏳',
-  running: '⬇',
-  done: '✔',
-  warning: '⚠',
-  error: '✖',
-  canceled: '⦸',
+  queued: 'clock',
+  running: 'download',
+  done: 'check',
+  warning: 'alert',
+  error: 'error',
+  canceled: 'ban',
 };
 
 const isActive = (j) => j.status === 'queued' || j.status === 'running';
@@ -49,7 +49,7 @@ const JobRow = memo(function JobRow({ job, inGroup }) {
   return (
     <ItemRow
       status={job.status}
-      icon={STATUS_ICON[job.status]}
+      icon={<Icon name={STATUS_ICON[job.status]} />}
       title={job.title}
       trackNumber={inGroup ? job.trackNumber : null}
       actions={actions}

@@ -146,7 +146,9 @@ input[type='checkbox']:focus-visible, input[type='radio']:focus-visible { outlin
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.banner { border-radius: var(--canto); padding: 10px 14px; margin-top: 10px; }
+.banner { display: flex; align-items: flex-start; gap: 10px; border-radius: var(--canto); padding: 10px 14px; margin-top: 10px; animation: abre 160ms var(--saida); }
+.banner-icon { flex-shrink: 0; margin-top: 2px; }
+.banner.info .banner-icon { color: var(--link); }
 .banner.error { background: var(--erro-fundo); color: var(--erro-texto); }
 .banner.warn { background: var(--atencao-fundo); color: var(--atencao-texto); margin-bottom: 12px; }
 .banner.info { background: var(--marca-suave); }
@@ -245,7 +247,8 @@ input[type='checkbox']:focus-visible, input[type='radio']:focus-visible { outlin
 .jobs { list-style: none; margin: 12px 0 0; padding: 0; }
 .job { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--borda); align-items: flex-start; }
 .dl-group .job:first-child { border-top: 0; }
-.job-icon { width: 22px; text-align: center; font-size: 16px; padding-top: 1px; }
+.job-icon { width: 22px; display: grid; place-items: center; flex-shrink: 0; color: var(--texto-3); }
+.job-canceled .job-icon { color: var(--desligado); }
 .job-done .job-icon { color: var(--ok); }
 .job-warning .job-icon { color: var(--atencao); }
 .job-error .job-icon { color: var(--erro); }
@@ -310,7 +313,13 @@ button.small-btn { padding: 5px 12px; font-size: 13px; border-radius: var(--cant
   box-shadow: var(--relevo), 0 24px 60px -12px rgb(0 0 0 / 0.45);
   animation: janela 180ms var(--saida);
 }
-.modal h2 { margin: 0 0 14px; font-size: 18px; letter-spacing: -0.01em; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.modal h2 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
+button.close-btn {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 999px; flex-shrink: 0;
+  background: var(--cartao-interno); color: var(--texto-2); box-shadow: inset 0 0 0 1px var(--borda-cartao);
+}
+button.close-btn:hover { color: var(--texto); background: var(--sob-mouse); }
 .ed-table { border-radius: var(--canto); background: var(--cartao); box-shadow: inset 0 0 0 1px var(--borda); }
 .ed-row { display: grid; grid-template-columns: 190px 1fr; gap: 12px; padding: 10px 14px; align-items: center; }
 .ed-row + .ed-row { border-top: 1px solid var(--borda); }
@@ -322,7 +331,11 @@ button.small-btn { padding: 5px 12px; font-size: 13px; border-radius: var(--cant
 .ed-warnings { background: var(--atencao-fundo); color: var(--atencao-texto); border-radius: var(--canto); margin: 12px 0 0; padding: 8px 12px 8px 28px; font-size: 13px; }
 .modal-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 18px; }
 
+/* Sections that open: lists, previews, warnings */
+.jobs, .track-list, .preview, .picker, .ed-warnings, .status-line, .empty-state { animation: abre 160ms var(--saida); }
+
 @keyframes entra { from { opacity: 0; translate: 0 6px; } }
+@keyframes abre { from { opacity: 0; translate: 0 6px; } }
 @keyframes janela { from { opacity: 0; translate: 0 16px; } }
 
 /* Narrow window / phone: areas move to a bottom bar */
@@ -351,6 +364,9 @@ button.small-btn { padding: 5px 12px; font-size: 13px; border-radius: var(--cant
 }
 
 @media (max-width: 560px) {
+  /* The editor rises from the bottom and fills the width */
+  .modal-backdrop { place-items: end stretch; padding: 0; }
+  .modal { width: 100%; max-height: 92vh; border-radius: var(--canto-janela) var(--canto-janela) 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); }
   .ed-row { grid-template-columns: 1fr; gap: 4px; }
   .preview { flex-direction: column; align-items: flex-start; }
   .thumb { width: 100%; }

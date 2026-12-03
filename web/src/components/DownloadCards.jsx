@@ -17,7 +17,7 @@ export function GroupCard({ status, title, mode, presetName, summary, extra, act
   return (
     <article className={`dl-card dl-group ${status}`}>
       <header className="dl-head">
-        <div className="dl-icon" aria-hidden>☰</div>
+        <div className="dl-icon"><Icon name="playlist" size={20} /></div>
         <div className="dl-head-text">
           <div className="dl-title" title={title}>{title}</div>
           <div className="dl-meta">

@@ -156,15 +156,21 @@ export default function DownloadForm({ presets, settings }) {
       )}
 
       {error && (
-        <div className="banner error">
-          <strong>{error.message}</strong>
-          {error.action && <div>{error.action}</div>}
+        <div className="banner error" role="alert">
+          <Icon name="error" className="banner-icon" />
+          <div>
+            <strong>{error.message}</strong>
+            {error.action && <div>{error.action}</div>}
+          </div>
         </div>
       )}
 
       {link?.kind === 'mix' && (
         <div className="banner info">
-          Isso é um <strong>Mix do YouTube</strong>, não uma playlist. Ele não tem fim, então escolha quanto baixar.
+          <Icon name="info" className="banner-icon" />
+          <div>
+            Isso é um <strong>Mix do YouTube</strong>, não uma playlist. Ele não tem fim, então escolha quanto baixar.
+          </div>
         </div>
       )}
 

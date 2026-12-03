@@ -19,7 +19,7 @@ function EntryRow({ entry, inGroup, onFlash }) {
   return (
     <ItemRow
       status={entry.status}
-      icon={entry.status === 'warning' ? '⚠' : '✔'}
+      icon={<Icon name={entry.status === 'warning' ? 'alert' : 'check'} />}
       title={entry.title}
       trackNumber={inGroup ? entry.trackNumber : null}
       actions={

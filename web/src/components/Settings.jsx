@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import PresetManager from './PresetManager.jsx';
+import Icon from './Icon.jsx';
 
 const BROWSER_LABEL = {
   '': 'Nenhum',
@@ -154,7 +155,8 @@ export default function Settings({ settings, presets, onSettings, onPresetsChang
           {yt?.lastResult === 'up-to-date' && <span className="muted">· atualizado</span>}
           {yt?.lastResult === 'updated' && <span className="muted">· acabou de ser atualizado</span>}
           {yt?.lastResult === 'error' && <span className="warn-text">· não foi possível verificar</span>}
-          <button className="secondary" disabled={updating || yt?.updating} onClick={updateNow}>
+          <button className="secondary with-icon" disabled={updating || yt?.updating} onClick={updateNow}>
+            <Icon name="refresh" size={16} />
             {updating || yt?.updating ? 'Atualizando…' : 'Atualizar agora'}
           </button>
         </div>

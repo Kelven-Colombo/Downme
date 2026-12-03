@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Icon from './Icon.jsx';
 import {
   FORMAT_LABEL,
   rateLabel,
@@ -68,6 +69,13 @@ export default function PresetEditor({ initial, options, onSave, onCancel }) {
     }
   }
 
+  // Esc closes the window, like the X and the Cancelar button.
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onCancel();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onCancel]);
+
   const a = p.audio || {};
   const v = p.video || {};
   const fmt = a.format || 'mp3';
@@ -75,8 +83,13 @@ export default function PresetEditor({ initial, options, onSave, onCancel }) {
 
   return (
     <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onCancel()}>
-      <div className="modal" role="dialog" aria-label="Editar preset">
-        <h2>{p.kind === 'audio' ? 'Preset de áudio' : 'Preset de vídeo'}</h2>
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="ed-title">
+        <div className="modal-head">
+          <h2 id="ed-title">{p.kind === 'audio' ? 'Preset de áudio' : 'Preset de vídeo'}</h2>
+          <button className="close-btn" onClick={onCancel} aria-label="Fechar" title="Fechar">
+            <Icon name="close" size={18} />
+          </button>
+        </div>
 
         <div className="ed-table">
           <Row label="Nome">
