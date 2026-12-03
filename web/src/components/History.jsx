@@ -1,60 +1,53 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api.js';
+import Icon from './Icon.jsx';
+import { GroupCard, ItemRow, SingleCard } from './DownloadCards.jsx';
 import { groupItems, formatDate } from '../grouping.js';
 
 const PAGE = 40;
-
-function Badge({ entry }) {
-  return (
-    <span className={`badge badge-${entry.mode}`}>
-      {entry.mode === 'video' ? '🎬 Vídeo' : '🎵 Áudio'}
-      {entry.presetName ? ` · ${entry.presetName}` : ''}
-    </span>
-  );
-}
 
 function useFlash() {
   const [msg, setMsg] = useState(null);
   const flash = (text) => {
     setMsg(text);
-    setTimeout(() => setMsg(null), 2500);
+    setTimeout(() => setMsg(null), 4000);
   };
   return [msg, flash];
 }
 
 function EntryRow({ entry, inGroup, onFlash }) {
   return (
-    <li className={`job job-${entry.status}`}>
-      <div className="job-icon" aria-hidden>{entry.status === 'warning' ? '⚠' : '✔'}</div>
-      <div className="job-body">
-        <div className="job-title" title={entry.title}>
-          {inGroup && entry.trackNumber ? <span className="muted">{entry.trackNumber}. </span> : null}
-          {entry.title}
-        </div>
-        <div className="job-phase muted">
-          {!entry.exists && <span className="warn-text">Arquivo não está mais na pasta · </span>}
-          {entry.status === 'warning' && <span className="warn-text">Salvo com atenção · </span>}
-          {!inGroup && formatDate(entry.finishedAt)}
-        </div>
+    <ItemRow
+      status={entry.status}
+      icon={entry.status === 'warning' ? '⚠' : '✔'}
+      title={entry.title}
+      trackNumber={inGroup ? entry.trackNumber : null}
+      actions={
+        <>
+          <button
+            className="link"
+            onClick={async () => {
+              await api.redownload([entry.id]);
+              onFlash('Adicionado à fila.');
+            }}
+          >
+            Baixar de novo
+          </button>
+          {entry.exists && <button className="link" onClick={() => api.openHistoryFolder(entry.id)}>Abrir pasta</button>}
+          <button className="link subtle" onClick={() => api.removeHistory([entry.id])}>Remover</button>
+        </>
+      }
+    >
+      <div className="job-phase muted">
+        {!entry.exists && <span className="warn-text">Arquivo não está mais na pasta · </span>}
+        {entry.status === 'warning' && <span className="warn-text">Salvo com atenção · </span>}
+        {!inGroup && formatDate(entry.finishedAt)}
       </div>
-      <div className="job-actions">
-        <button
-          className="link"
-          onClick={async () => {
-            await api.redownload([entry.id]);
-            onFlash('Adicionado à fila.');
-          }}
-        >
-          Baixar de novo
-        </button>
-        {entry.exists && <button className="link" onClick={() => api.openHistoryFolder(entry.id)}>Abrir pasta</button>}
-        <button className="link subtle" onClick={() => api.removeHistory([entry.id])}>Remover</button>
-      </div>
-    </li>
+    </ItemRow>
   );
 }
 
-function GroupCard({ card, onFlash }) {
+function HistoryGroup({ card, onFlash }) {
   const [open, setOpen] = useState(false);
   const items = card.items;
   const first = items[0];
@@ -64,56 +57,41 @@ function GroupCard({ card, onFlash }) {
   const anyOnDisk = items.find((e) => e.exists);
 
   return (
-    <article className="dl-card dl-group is-done">
-      <header className="dl-head">
-        <div className="dl-icon" aria-hidden>☰</div>
-        <div className="dl-head-text">
-          <div className="dl-title" title={card.title}>{card.title}</div>
-          <div className="dl-meta">
-            <Badge entry={first} />
-            <span className="muted">
-              {items.length} {items.length === 1 ? 'faixa' : 'faixas'} · {formatDate(newest)}
-              {warnings ? ` · ${warnings} com atenção` : ''}
-              {missing ? ` · ${missing} fora da pasta` : ''}
-            </span>
-          </div>
-        </div>
-      </header>
-      <div className="dl-actions">
-        <button
-          className="link"
-          onClick={async () => {
-            await api.redownload(items.map((e) => e.id));
-            onFlash(`${items.length} faixas adicionadas à fila.`);
-          }}
-        >
-          Baixar tudo de novo
-        </button>
-        {anyOnDisk && <button className="link" onClick={() => api.openHistoryFolder(anyOnDisk.id)}>Abrir pasta</button>}
-        <button className="link" onClick={() => setOpen((o) => !o)}>{open ? 'Esconder faixas' : `Ver ${items.length} faixas`}</button>
-        <button className="link subtle" onClick={() => api.removeHistory(items.map((e) => e.id))}>Remover do histórico</button>
-      </div>
-      {open && (
-        <ul className="jobs">
-          {items.map((e) => (
-            <EntryRow key={e.id} entry={e} inGroup onFlash={onFlash} />
-          ))}
-        </ul>
-      )}
-    </article>
-  );
-}
-
-function SingleCard({ entry, onFlash }) {
-  return (
-    <article className="dl-card dl-single is-done">
-      <div className="dl-meta single-meta">
-        <Badge entry={entry} />
-      </div>
-      <ul className="jobs">
-        <EntryRow entry={entry} onFlash={onFlash} />
-      </ul>
-    </article>
+    <GroupCard
+      status="is-done"
+      title={card.title}
+      mode={first.mode}
+      presetName={first.presetName}
+      summary={
+        <>
+          {items.length} {items.length === 1 ? 'faixa' : 'faixas'} · {formatDate(newest)}
+          {warnings ? ` · ${warnings} com atenção` : ''}
+          {missing ? ` · ${missing} fora da pasta` : ''}
+        </>
+      }
+      actions={
+        <>
+          <button
+            className="link"
+            onClick={async () => {
+              await api.redownload(items.map((e) => e.id));
+              onFlash(`${items.length} faixas adicionadas à fila.`);
+            }}
+          >
+            Baixar tudo de novo
+          </button>
+          {anyOnDisk && <button className="link" onClick={() => api.openHistoryFolder(anyOnDisk.id)}>Abrir pasta</button>}
+        </>
+      }
+      trailing={<button className="link subtle" onClick={() => api.removeHistory(items.map((e) => e.id))}>Remover do histórico</button>}
+      open={open}
+      onToggle={() => setOpen((o) => !o)}
+      count={items.length}
+    >
+      {items.map((e) => (
+        <EntryRow key={e.id} entry={e} inGroup onFlash={onFlash} />
+      ))}
+    </GroupCard>
   );
 }
 
@@ -138,12 +116,20 @@ export default function History({ version }) {
     return groupItems(filtered); // entries are newest first already
   }, [entries, query]);
 
-  if (!entries) return <section className="card"><p className="muted">Carregando…</p></section>;
+  if (!entries) {
+    return (
+      <section className="card empty-state">
+        <span className="spinner" aria-hidden />
+        <p>Carregando o histórico…</p>
+      </section>
+    );
+  }
 
   if (!entries.length) {
     return (
-      <section className="card queue empty">
-        <p className="muted">Nada baixado ainda. Tudo o que você baixar fica guardado aqui.</p>
+      <section className="card empty-state">
+        <Icon name="history" size={40} className="empty-icon" />
+        <p>Nada baixado ainda. Tudo o que você baixar fica guardado aqui.</p>
       </section>
     );
   }
@@ -175,19 +161,24 @@ export default function History({ version }) {
         </div>
       </div>
 
-      <input className="search" placeholder="Buscar por música ou playlist" value={query} onChange={(e) => setQuery(e.target.value)} />
-      {flashMsg && <div className="notice">{flashMsg}</div>}
+      <label className="search-field">
+        <Icon name="search" size={18} />
+        <input type="search" placeholder="Buscar por música ou playlist" aria-label="Buscar no histórico" value={query} onChange={(e) => setQuery(e.target.value)} />
+      </label>
+      {flashMsg && <div className="toast" role="status">{flashMsg}</div>}
 
       <div className="dl-cards">
         {cards.slice(0, limit).map((card) =>
           card.type === 'group' ? (
-            <GroupCard key={card.id} card={card} onFlash={flash} />
+            <HistoryGroup key={card.id} card={card} onFlash={flash} />
           ) : (
-            <SingleCard key={card.id} entry={card.item} onFlash={flash} />
+            <SingleCard key={card.id} status="is-done" mode={card.item.mode} presetName={card.item.presetName}>
+              <EntryRow entry={card.item} onFlash={flash} />
+            </SingleCard>
           ),
         )}
       </div>
-      {cards.length === 0 && <p className="muted">Nada encontrado.</p>}
+      {cards.length === 0 && <p className="muted empty-search">Nada encontrado para “{query.trim()}”.</p>}
       {cards.length > limit && (
         <button className="secondary more" onClick={() => setLimit((l) => l + PAGE)}>Mostrar mais</button>
       )}

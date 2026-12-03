@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
+import Icon from './Icon.jsx';
 import TrackPicker from './TrackPicker.jsx';
 import { presetSummary } from '../presetText.js';
 
@@ -144,7 +145,7 @@ export default function DownloadForm({ presets, settings }) {
           autoFocus
           spellCheck={false}
         />
-        <button className="secondary" onClick={paste}>Colar</button>
+        <button className="secondary with-icon" onClick={paste}><Icon name="paste" size={16} /> Colar</button>
       </div>
 
       {loading && (
@@ -217,8 +218,8 @@ export default function DownloadForm({ presets, settings }) {
 
       <div className="options">
         <div className="segmented" role="tablist">
-          <button className={mode === 'audio' ? 'active' : ''} onClick={() => setMode('audio')}>🎵 Áudio</button>
-          <button className={mode === 'video' ? 'active' : ''} onClick={() => setMode('video')}>🎬 Vídeo</button>
+          <button className={mode === 'audio' ? 'active' : ''} onClick={() => setMode('audio')}><Icon name="music" size={16} /> Áudio</button>
+          <button className={mode === 'video' ? 'active' : ''} onClick={() => setMode('video')}><Icon name="video" size={16} /> Vídeo</button>
         </div>
         <select className="preset-select" value={presetId || ''} onChange={(e) => setPresetId(e.target.value)}>
           {presetsOfMode.filter((p) => p.factory).map((p) => (
@@ -247,6 +248,7 @@ export default function DownloadForm({ presets, settings }) {
         const n = info ? (info.kind === 'video' ? 1 : selected.size) : 0;
         return (
           <button className="primary big" disabled={!info || loading || !preset || n === 0} onClick={download}>
+            <Icon name="download" size={20} />
             {info && info.kind !== 'video' && n === 0 ? 'Escolha ao menos uma faixa' : `Baixar${n > 1 ? ` ${n} itens` : ''}`}
           </button>
         );

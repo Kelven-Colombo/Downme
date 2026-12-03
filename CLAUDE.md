@@ -109,7 +109,7 @@ Depois de converter, rodar `ffprobe` no arquivo e conferir se bate com o preset 
 - Feito (nov/2026): presets do usuário (criar, duplicar, editar, excluir) com editor em Configurações; formatos MP3 CBR/VBR, M4A, FLAC, WAV, Opus original; opção "Normalizar volume" (loudnorm, desligada por padrão); seleção de faixas da playlist (todas, nenhuma, primeiras N, marcar à mão).
 - Fila em 2 etapas: download (rede, com pausa de segurança contada do fim do download anterior) e conversão (local, em paralelo com o próximo download). Mesma segurança, ~20% mais rápido em playlist.
 - Histórico (nov/2026): salvo em `history.json` na pasta de dados, agrupado por playlist, com busca, "Baixar de novo" (faixa ou playlist inteira), "Abrir pasta" e remover. Lista de downloads também agrupada (um cartão por playlist ou faixa avulsa).
-- Visual (dez/2026): segue o padrão visual (skill `visual-padrao`), cabeçalho com abas (Baixar, Histórico, Configurações). Cores só em `web/src/theme.css`; tema claro/escuro/sistema em `web/src/theme.js`, lembrado no navegador. Etapa 1 feita (tema, botões, campos); faltam a etapa 2 (navegação e telas) e a 3 (ícones e telas restantes).
+- Visual (dez/2026): segue o padrão visual (skill `visual-padrao`), cabeçalho com abas (Baixar, Histórico, Configurações). Cores só em `web/src/theme.css`; tema claro/escuro/sistema em `web/src/theme.js`, lembrado no navegador. Etapas 1 (tema, botões, campos) e 2 (abas no topo e barra embaixo em tela estreita, estados vazios, busca, aviso rápido) feitas; falta a 3 (ícones de situação da fila, editor de preset, telas restantes). Ícones em `web/src/components/Icon.jsx`.
 - Falta: fila persistente, tela de erros melhorada.
 
 **Fase 3:** (a) acesso pela rede local com PWA pro celular; (b) importar playlist do Spotify pela **API oficial** (só nome e artista), buscar cada faixa no YouTube e mostrar tela de conferência (candidato, duração, trocar manualmente) antes de baixar. Sem qualquer tentativa de baixar áudio do Spotify direto.
@@ -119,7 +119,7 @@ Depois de converter, rodar `ffprobe` no arquivo e conferir se bate com o preset 
 ```
 downme/
   electron/        # processo principal, janela, auto-update do app
-  server/          # Express: rotas, fila, wrappers yt-dlp/ffmpeg/ffprobe
+  server/          # Express: index.js (setup e segurança), routes/ (uma por área), lib/ (fila, wrappers yt-dlp/ffmpeg/ffprobe)
     presets/       # JSONs dos presets de fábrica
   web/             # React + Vite
   bin/             # yt-dlp, ffmpeg, ffprobe, runtime JS (não versionar binários)
