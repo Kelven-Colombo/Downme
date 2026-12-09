@@ -1,0 +1,41 @@
+<DrawingImage xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <DrawingImage.Drawing>
+    <DrawingGroup>
+      <GeometryDrawing>
+        <GeometryDrawing.Brush>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#1F2A3F" Offset="0"/>
+            <GradientStop Color="#0B111D" Offset="1"/>
+          </LinearGradientBrush>
+        </GeometryDrawing.Brush>
+        <GeometryDrawing.Geometry><RectangleGeometry Rect="0,0,256,256" RadiusX="56" RadiusY="56"/></GeometryDrawing.Geometry>
+      </GeometryDrawing>
+      <GeometryDrawing>
+        <GeometryDrawing.Pen>
+          <Pen Thickness="4">
+            <Pen.Brush>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#40FFFFFF" Offset="0"/>
+                <GradientStop Color="#0CFFFFFF" Offset="1"/>
+              </LinearGradientBrush>
+            </Pen.Brush>
+          </Pen>
+        </GeometryDrawing.Pen>
+        <GeometryDrawing.Geometry><RectangleGeometry Rect="2,2,252,252" RadiusX="54" RadiusY="54"/></GeometryDrawing.Geometry>
+      </GeometryDrawing>
+      <!-- Símbolo do Downme: seta branca e bandeja azul. Mesmo desenho em web/public/icone.svg (favicon e topo do app). Gerar: npm run icon -->
+      <DrawingGroup>
+        <GeometryDrawing Brush="White" Geometry="M 110,54 L 146,54 L 146,112 L 170,112 L 128,154 L 86,112 L 110,112 Z"/>
+        <GeometryDrawing>
+          <GeometryDrawing.Brush>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+              <GradientStop Color="#62DDF7" Offset="0"/>
+              <GradientStop Color="#2E7BDA" Offset="1"/>
+            </LinearGradientBrush>
+          </GeometryDrawing.Brush>
+          <GeometryDrawing.Geometry><RectangleGeometry Rect="68,160,120,36" RadiusX="5" RadiusY="5"/></GeometryDrawing.Geometry>
+        </GeometryDrawing>
+      </DrawingGroup>
+    </DrawingGroup>
+  </DrawingImage.Drawing>
+</DrawingImage>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Ícone do Downme (padrão da família): mesmo desenho de build/icone.xaml -->
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2A3F"/><stop offset="1" stop-color="#0B111D"/></linearGradient>
+    <linearGradient id="borda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+    <linearGradient id="destaque" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62DDF7"/><stop offset="1" stop-color="#2E7BDA"/></linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#fundo)"/>
+  <rect x="2" y="2" width="252" height="252" rx="54" fill="none" stroke="url(#borda)" stroke-width="4"/>
+  <path d="M110 54H146V112H170L128 154L86 112H110Z" fill="#fff"/>
+  <rect x="68" y="160" width="120" height="36" rx="5" fill="url(#destaque)"/>
+</svg>

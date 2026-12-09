@@ -59,7 +59,7 @@ export default function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <h1 className="brand">
-            <span className="brand-mark" aria-hidden><Icon name="download" size={20} /></span> Downme
+            <img className="brand-mark" src="./icone.svg" alt="" /> Downme
           </h1>
           <div className="top-right">
           <nav className="tabs" role="tablist" aria-label="Áreas do app">

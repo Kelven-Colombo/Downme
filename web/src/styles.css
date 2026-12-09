@@ -32,11 +32,8 @@ body::before {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
 .brand { margin: 0; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; letter-spacing: -0.01em; }
-.brand-mark {
-  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--canto-p);
-  background: linear-gradient(var(--marca-500), var(--marca-600)); color: #fff;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 4px 14px -4px var(--glow);
-}
+/* The app icon itself (web/public/icone.svg), same as the .exe */
+.brand-mark { display: block; width: 32px; height: 32px; }
 .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 .tab {
